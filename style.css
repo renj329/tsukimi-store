@@ -125,7 +125,7 @@ small.deal,.good{color:var(--green)}
 }
 @media(max-width:640px) and (max-aspect-ratio: 32/25){
  #bar{flex-wrap:wrap;gap:6px}
- #store{height:calc(100dvh - 93px);width:calc(155dvh - 144px)}
+ #store{height:100%;width:155dvh}
  #game{background:#36263a}
  #foot{flex-direction:column-reverse;align-items:stretch;gap:8px;bottom:14px}
  #basket{align-self:flex-end;padding:6px 14px 10px}
@@ -341,12 +341,12 @@ small.deal,.good{color:var(--green)}
  #speech:not(:empty){font-size:clamp(11px,3.1dvh,15px)}
  .coupon,.review{padding:3px 8px}
 }
-.jobs,.job,.bedtime,.workbar,.crate{display:flex;align-items:center;gap:12px}
-.job,.bedtime,.workbar{padding:10px 18px 12px;font-size:clamp(16px,1.45vw,22px);font-weight:800}
+.job,.workbar,.crate{display:flex;align-items:center;gap:12px}
+.job,.workbar{padding:10px 18px 12px;font-size:clamp(16px,1.45vw,22px);font-weight:800}
 .job .sprite{--side:56px}
 .job span{text-align:left}
 .job small,.workbar small{display:block;font-weight:700;color:var(--green);font-size:14px}
-.bedtime{font-size:16px;gap:6px}
+
 .workbar{margin:auto;gap:24px;padding:7px 16px 9px}
 .workbar b{color:var(--green);white-space:nowrap}
 .workbar .owned{background:#efdcbe;border:2px solid #cfb385;border-radius:9px}
@@ -360,7 +360,7 @@ small.deal,.good{color:var(--green)}
 .closeup.working #toast{top:10%;font-size:14px}
 .owned .sprite{pointer-events:none}
 @media(max-width:800px),(max-height:550px){
- .job,.bedtime,.workbar{gap:7px;font-size:15px;padding:7px 10px}
+ .job,.workbar{gap:7px;font-size:15px;padding:7px 10px}
  .workbar small,.job small{font-size:12px}
  .job .sprite{--side:38px}
  .crate{gap:6px}
@@ -368,7 +368,7 @@ small.deal,.good{color:var(--green)}
  .workbar .sprite{--side:28px}
 }
 @media(max-aspect-ratio:32/25) and (max-width:640px){
- .jobs{justify-content:space-between}
+ #game:not(.closeup) #foot{flex-direction:row;align-items:center;gap:5px}
  .closeup:not(.counter) #foot{grid-template-columns:minmax(0,1fr) auto}
  .closeup:not(.counter) #tray{margin-right:0}
  .closeup:not(.counter):not(.working){--bottom:84px}
@@ -382,4 +382,34 @@ small.deal,.good{color:var(--green)}
  .workbar strong{font-size:13px}
  .workbar small{font-size:11px}
  .counter #foot{display:none}
+}
+.jobchoice,.incoming,.payslip,.bin,.cashnote{display:flex;align-items:center;gap:12px}
+.jobchoice,.bin,.cashnote{border:2px solid #ae875d;border-radius:12px;background:#fffbec;box-shadow:0 2px 0 #bc9261;padding:10px 12px}
+.jobchoice{text-align:left;font-size:17px}
+.jobchoice small{display:block;margin-top:2px}
+.jobchoice b{color:var(--green);white-space:nowrap;margin-left:auto}
+.jobchoice .sprite{--side:52px;margin:0 3px}
+.jobchoice:hover,.bin:hover,.cashnote:hover{background:#ffecb9;border-color:#86643c}
+.incoming,.payslip{flex-direction:column;justify-content:center;padding:16px;background:#f4e4be;border-radius:12px}
+.incoming .sprite,.payslip .sprite{--side:min(120px,18dvh);filter:drop-shadow(1px 4px 2px #48251c44)}
+.payslip strong{color:var(--green);font-size:27px}
+.bins,.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:3px}
+.bin{flex-direction:column;gap:5px;justify-content:space-between;font-size:15px}
+.bin .sprite{--side:52px}
+.cashnote{font-size:18px;justify-content:center;color:var(--green);padding:13px 6px;background:#e7f1d9}
+.cashnote:nth-last-child(-n+2){color:#7c4d2f;background:#f8e3b5}
+@media(max-width:450px){
+ .jobchoice{font-size:15px;gap:7px;padding:10px 7px}
+ .jobchoice .sprite{--side:40px}
+ .jobchoice small{font-size:12px}
+ .job{padding:7px 9px;font-size:14px}
+ .job small{font-size:11px}
+ .bin{padding:9px 3px;font-size:13px}
+ #game:not(.closeup) #basket{align-self:stretch}
+ #game:not(.closeup) #store{height:100%;width:155dvh}
+}
+@media(max-width:370px){
+ #game:not(.closeup) .job .sprite{display:none}
+ #basket{padding:6px 8px 10px;font-size:14px}
+ .jobchoice{font-size:14px}
 }
