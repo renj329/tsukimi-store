@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b223a">
+<title>月见便利店 · 下班后的自由时光</title>
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<main id="game" aria-label="月见便利店">
+  <div id="pan"><div id="store">
+    <img src="door.webp" id="art" alt="从月见便利店的入口望向过道，左边是便当和杂货，右边是零食、热食和自助收银台，正前方是饮料冷柜。" draggable="false">
+    <div id="spots"></div>
+  </div></div>
+  <section id="near" hidden>
+    <div id="aisle"><div id="rack"></div></div>
+    <div id="pagers"></div>
+    <div id="speech"></div>
+  </section>
+  <header id="bar"></header>
+  <div id="arrows"><button data-do="left" aria-label="向左逛">‹</button><button data-do="right" aria-label="向右逛">›</button></div>
+  <footer id="foot"></footer>
+  <dialog id="panel" aria-labelledby="heading"></dialog>
+  <div id="toast" role="status"></div>
+</main>
+<script src="game.js"></script>
+</body></html>
