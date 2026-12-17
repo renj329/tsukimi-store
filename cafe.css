@@ -1,0 +1,140 @@
+.cup-icon,.cutout{display:block;flex:none;background:url(drinks.webp) no-repeat 0 0/400% 300%;width:var(--side,56px);aspect-ratio:1}
+.cup-icon{background-position:66.66667% 100%}
+.cutout.food{background-image:url(food.webp)}
+.seat{background:#fff6db}
+@media(max-width:800px),(max-height:550px){.cup-icon{--side:38px}}
+@media(max-width:640px){
+ #game:not(.closeup) #foot>*{justify-content:center;gap:3px;flex:1;padding:7px 3px 9px;font-size:14px;white-space:nowrap}
+ #game:not(.closeup) #foot .job{flex-direction:column;gap:0}
+ #game:not(.closeup) .job .sprite,.cup-icon{display:none}
+ #game:not(.closeup) #basket small{display:block;margin:0;font-size:11px}
+ #game:not(.closeup) #basket svg{width:22px;height:22px;margin-right:6px}
+ #game:not(.closeup) #basket .count{font-size:11px;line-height:16px;min-width:19px}
+ #game:not(.closeup) .job small{font-size:11px}
+}
+#cafe{
+ position:absolute;inset:0;z-index:3;container-type:size;
+ background:#ffd79c url(window.webp) 40% center/cover no-repeat;
+}
+#cafe:not([hidden]){animation:enter .28s}
+#cafe nav,.cafeTabs,.returnShop,.pantryTop,.pantryRow,#pantry,.tabletop,.placed,.provision,.collection button,.detail{
+ display:flex;align-items:center;justify-content:center
+}
+#cafe nav{position:absolute;top:clamp(9px,3cqh,30px);left:3%;right:3%;justify-content:space-between;gap:6px;z-index:1}
+#cafe{--type:clamp(14px,2.12cqh,19px)}
+#cafe nav,.pantryTop{font-size:var(--type);font-weight:800}
+.returnShop{gap:5px;padding:.58em .9em}
+.cafeTabs{padding:5px;gap:3px}
+.cafeTabs button,.pantryTop button{padding:.4em 1em;border-radius:10px}
+#cafe .current{background:var(--green);color:var(--paper)}
+.cafeNote{
+ position:absolute;top:16%;left:50%;transform:translateX(-50%);text-align:center;
+ width:max-content;max-width:94%;font-size:var(--type);padding:.6em 1.2em;
+ background:#fffdf3f5;border:2px solid #794323;border-radius:22px;box-shadow:0 3px 12px #4e32123b
+}
+.tabletop,.finalCup,.mixStage{position:absolute;left:0;right:0;bottom:max(33%,226px);gap:min(4cqw,6cqh)}
+.emptyPlate,.placed:before{
+ background:radial-gradient(ellipse,#fffaeb 47%,#ecd5bd 52%,#fffefa 56%,#fff5dd 66%,#87b6ac 67%,#fffbec 70%);
+ width:1.25em;height:.4em;border-radius:50%;box-shadow:0 .029em #b69779,0 .08em .04em #743c2147;
+}
+.emptyPlate{font-size:min(48cqw,24cqh);margin-bottom:.14em}
+.placed{font-size:min(22cqw,23cqh);position:relative;flex-direction:column;--side:1em;width:1.1em;height:1em}
+.placed:before{content:'';position:absolute;bottom:-.07em}
+.placed.beverage:before,.ingredient:before,.decor:before{width:.78em;height:.23em;bottom:-.04em}
+.decor{order:-1;font-size:min(18cqw,19cqh)}
+.decor:before,.ingredient:before{background:#8a422637;box-shadow:0 .01em .04em #83391f58}
+.beverage{order:2}
+.serving{display:grid;place-items:center;position:absolute;bottom:0;animation:setDown .28s ease-out}
+.placed .sprite,.mixStage .sprite{--side:1em}
+.placed i,.placed .sprite,.finalCup>*{filter:drop-shadow(2px 5px 3px #71391140)}
+.placed b{font-size:clamp(12px,1.85cqh,17px);position:absolute;top:112%;border-radius:16px;white-space:nowrap;color:#fffceb;background:#603919eb;padding:.24em .85em;box-shadow:0 2px 4px #62311645}
+.bite.step1{mask:radial-gradient(circle at 76% 14%,transparent 29%,black 30%)}
+.bite.step2{mask:radial-gradient(circle at 76% 14%,transparent 40%,black 41%),radial-gradient(circle at 24% 5%,transparent 37%,black 38%);mask-composite:intersect}
+.sip.step1,.sip.step2{animation:takeSip .42s ease-out}
+@keyframes takeSip{50%{transform:translateY(-18%) rotate(-18deg) scale(1.14)}}
+@keyframes setDown{from{transform:translateY(-14px) rotate(-5deg)}}
+.picnic,.controls,.album{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);width:min(96%,920px);padding:clamp(6px,1.1cqh,12px);background:#fff9eaf7}
+.pantryTop{justify-content:flex-start;gap:4px;border-bottom:1px dashed #cfa980;padding:0 4px .75cqh}
+.pantryTop strong{margin:0 .6em}
+.pantryTop .shopNow{margin-left:auto;padding-inline:.55em;color:var(--green)}
+.pantryRow{margin-top:.7cqh}
+#pantry{flex:1;justify-content:safe center;overflow:auto hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d6a578 transparent;gap:6px}
+#pantry p{margin:0;text-align:center;line-height:1.4;font-size:14px}
+.scrollFood{font-size:28px;width:32px;color:#945c35}
+.provision{background:#f5e7d2;border:2px solid transparent;flex:none;padding:5px 4px 3px;border-radius:12px;font-size:clamp(12px,1.75cqh,15px);flex-direction:column;position:relative;width:clamp(80px,13cqh,116px)}
+.provision .sprite,.provision .cutout,.provision .houseDrink{--side:clamp(44px,7.6cqh,82px)}
+.miniature{display:grid;place-items:center;height:clamp(44px,7.6cqh,82px)}
+.provision sup,.provision em{font-size:11px;position:absolute;right:2px;top:2px;line-height:18px;padding:0 5px;border-radius:10px;background:#fffdf4;color:#713f21}
+.provision em{top:auto;bottom:2.4em;left:0;right:auto;font-style:normal}
+.provision.chosen{border-color:var(--green);background:#d6eee3}
+.provision.chosen sup{background:var(--green);color:white}
+.controls{width:min(94%,480px);padding:1.6cqh 16px;text-align:center;bottom:4%}
+.controls p,.controls h2{margin:0 0 1.5cqh;font-size:var(--type)}
+.controls h2 span,.found small{color:#c36a0b}
+.meter{border:2px solid var(--edge);height:clamp(14px,3cqh,26px);position:relative;background:#f7d9a6;border-radius:12px;margin:2cqh auto}
+.meter div{position:absolute;width:16%;height:100%;transform:translateX(-50%);background:#53bf86;border-inline:2px solid var(--green)}
+#needle{position:absolute;height:155%;top:-28%;background:#593220;width:6px;border-radius:4px;transform:translateX(-50%);left:0}
+.mixStage,.finalCup{display:grid;place-items:center;bottom:34%;--side:min(60cqw,36cqh)}
+.mixStage{font-size:min(27cqw,22cqh)}
+.mixStage .sprite{position:absolute;bottom:98%;left:calc(50% - .54em);--side:.68em;rotate:30deg;transition:rotate .2s}
+.running .sprite{rotate:112deg}
+.measure{width:.77em;height:1.2em;display:flex;flex-direction:column-reverse;position:relative;border:.025em solid #765444;box-shadow:inset 0 0 .07em #fff,0 .065em .03em #6337124d;background:#fff9;border-radius:7% 7% 18% 18%;overflow:hidden}
+.measure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#87634b30,white 10%,transparent 17% 85%,#ffffff80 92%,#6b442d33)}
+.stream{position:absolute;bottom:0;width:.055em;height:115%;display:none;border-radius:8px}
+.running .stream{display:block}
+.houseDrink{width:calc(.55 * var(--side));height:var(--side);display:block;border-radius:12% 12% 25% 25%;border:2px solid #775339;background:linear-gradient(90deg,#fff4,transparent,#fff5),linear-gradient(#fff7de 12%,#ffcf4c 14%,#eb8268 55%,#9c4363);box-shadow:inset 5px 0 #fff9}
+.album{top:14%;bottom:auto;max-height:82%;overflow:auto;width:min(92%,860px);padding:2cqh 2cqw 3cqh;text-align:center}
+.album h2,.album p{margin:0 0 .6cqh;font-size:var(--type)}
+.album h2{font-size:clamp(18px,3cqh,26px);color:var(--green)}
+.collection{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1cqh;margin-top:1.5cqh}
+.collection button{flex-direction:column;gap:.2cqh;border:1px dashed #c29868;background:#f6e6cd;border-radius:14px;padding:.8cqh 2px;font-size:clamp(12px,1.8cqh,17px);--side:min(14cqw,13cqh)}
+.collection button.found{background:#fff5cd;border:1px solid #eeae45}
+.secret{filter:brightness(0) saturate(0);opacity:.32}
+.detail{width:min(92%,510px);top:51%;transform:translate(-50%,-50%);flex-direction:column;gap:1.5cqh;--side:min(48cqw,32cqh);padding:3cqh 14px}
+.detail .actions{width:100%}
+@media(hover:hover){
+ #cafe button:not(:disabled):hover{filter:brightness(1.06)}
+ #cafe .provision:hover{border-color:var(--green)}
+ .placed:hover .serving{translate:0 -4px}
+}
+@container (width < 570px){
+ .cafeTabs button,.pantryTop button,.returnShop{padding:.48em .52em}
+ .returnShop{gap:2px}
+ .returnShop svg{width:1.22em}
+ .cafeTabs,.pantryTop{gap:0}
+ #cafe nav,.pantryTop{font-size:14px}
+ .placed b{font-size:12px;padding:.3em .47em;top:121%}
+ .tabletop{gap:6cqw;bottom:max(34%,235px)}
+ .collection{grid-template-columns:repeat(3,1fr)}
+ .collection button{--side:min(18cqw,10cqh)}
+ .scrollFood{width:22px}
+ .cafeNote{font-size:14px}
+ .mixStage .sprite{bottom:100%}
+}
+@container (height < 620px){
+ #cafe nav{top:7px;font-size:13px}
+ .cafeTabs,.returnShop{padding:3px 7px}
+ .cafeNote{top:17%;padding:.23em .9em;font-size:13px}
+ .tabletop{bottom:max(37%,155px)}
+ .finalCup{bottom:34%}
+ .picnic{padding:4px 6px}
+ .pantryTop{padding:0 0 3px;font-size:13px}
+ .pantryTop button{padding:.24em .7em}
+ .provision{padding:0;font-size:12px}
+ .provision .sprite,.provision .cutout,.provision .houseDrink{--side:8cqh}
+ .miniature{height:8cqh}
+ .placed b{font-size:11px}
+ .mixStage{font-size:17cqh;bottom:33%}
+ .controls .action{padding:4px}
+ .controls p{font-size:13px}
+ .album{top:16%;max-height:80%}
+ .detail{top:53%}
+}
+@container (height < 430px){
+ .tabletop{bottom:max(42%,144px)}
+ .cafeNote{top:16%}
+ .mixStage{bottom:35%}
+ .album{top:17%}
+ .detail{top:54%;display:block}
+ .detail .drink{margin:auto}
+}

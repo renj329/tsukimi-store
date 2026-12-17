@@ -159,7 +159,7 @@ function hud(){
  }
  if(working){$('foot').innerHTML=workPanel();return}
  const work=btn('jobs',sprite(7)+'<span>兼职赚钱<small>补货 · 分拣 · 找零</small></span>','frame job')
- $('foot').innerHTML=`${zone<0?work:tray()}
+ $('foot').innerHTML=`${zone<0?work+btn('seat','<i class="cup-icon"></i><span>窗边座位<small>吃东西 · 做特调</small></span>','frame job seat'):tray()}
  <button class="frame" id="basket" data-do="bag"><span class="bagicon">${ico('bag')}<span class="count">${s.bag.length}</span></span><span>购物篮<small class="num">${rmb(cost())}</small></span></button>`
 }
 function show(title,body,foot='',icon='',fixed=false,top=''){
@@ -426,7 +426,7 @@ function finish(){
  save();chime('pay');hud();renderRack()
  if(zone===5)kiosk()
  mode='receipt'
- show('付款成功',receiptHTML(rec),'<div class="actions">'+btn('back','继续购物','action primary')+btn('home','回到门口')+'</div>','book')
+ show('付款成功',receiptHTML(rec),'<div class="actions">'+btn('back','继续购物')+btn('seat','去窗边','action primary')+'</div>','book')
 }
 function receiptHTML(r){
  return `<section class="receipt"><div class="center">月见便利店　·　${r.date||'往期小票'}</div><hr>
@@ -553,6 +553,7 @@ function help(){
  show('月见便利店',`<div class="stack">
  <p>每天首次进店领 80 元工资，按北京时间计算。余额可以攒，结账后货架自动补齐，随时接着逛。</p>
  <p>走近货架，直接点商品，或把它拖进购物篮。点篮旁的小图就能放回。在手机上可以左右滑动逛店。</p>
+ <p>付款后去窗边，点食品摆上桌，再点它吃一口。也可以挑两三样原料调饮料，收集 12 款隐藏特调。</p>
  <div class="summary"><b>兼职赚钱 · 不限次数</b>
  <p>在门口接班，按价签补齐 4 件货赚 12 元，分拣 6 件商品赚 10 元，给两位顾客找零赚 15 元。暂离会保留进度。</p></div>
  <p>每天能在自助收银机领一张 2 元券。昨天买过的商品，今天享八折。</p>
@@ -577,6 +578,7 @@ function act(a){
  case 'work':startWork();break
  case 'fill':fill(id);break
  case 'select':if(working&&pending().includes(id)){selected=id;hud()}break
+ case 'seat':openCafe();break
  case 'home':back();retreat();break
  case 'jobs':jobBoard();break
  case 'sort':sortJob();break
@@ -594,7 +596,7 @@ function act(a){
  case 'finish':finish();break
  case 'restart':
   mode='restart'
-  show('重新开始？','<p>将清空所有小票、购物篮和兼职记录，钱包重置为 80 元。</p>','<div class="actions">'+btn('back','取消')+btn('reset','重新开始','action gold')+'</div>');break
+  show('重新开始？','<p>将清空所有小票、购物篮、窗边物品、特调图鉴和兼职记录，钱包重置为 80 元。</p>','<div class="actions">'+btn('back','取消')+btn('reset','重新开始','action gold')+'</div>');break
  case 'reset':retreat(true);s=newGame();payday();hud();mode='';panel.close();centerShop();break
  case 'left':case 'right':$('pan').scrollBy({left:(cmd==='left'?-1:1)*$('pan').clientWidth*.8,behavior:reduced?'instant':'smooth'});break
  }
